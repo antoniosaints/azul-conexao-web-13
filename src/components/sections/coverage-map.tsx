@@ -35,14 +35,15 @@ export function CoverageMap() {
       scrollWheelZoom: false
     }).setView(centerPosition, 9);
 
-    // Adicionar tiles do OpenStreetMap
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
-      }
-    ).addTo(map.current);
+    // Adicionar tiles gratuitos do OpenStreetMap
+L.tileLayer(
+  "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }
+).addTo(map.current);
 
     // Ícone personalizado da CAS
     const casIcon = L.icon({
